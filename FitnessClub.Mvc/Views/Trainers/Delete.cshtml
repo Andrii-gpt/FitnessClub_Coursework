@@ -1,0 +1,12 @@
+@model Trainer
+@{
+    ViewData["Title"] = "Видалення тренера";
+}
+
+<h1>Видалити тренера?</h1>
+<p>@Model.FullName, @Model.Specialization, тренувань: @Model.Workouts.Count</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button id="confirm-delete" type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>

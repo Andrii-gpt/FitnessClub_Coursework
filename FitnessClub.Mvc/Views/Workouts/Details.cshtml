@@ -1,0 +1,23 @@
+@model Workout
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<h1>@Model.Title</h1>
+<dl class="row">
+    <dt class="col-sm-3">Тренер</dt><dd class="col-sm-9">@Model.Trainer?.FullName</dd>
+    <dt class="col-sm-3">Початок</dt><dd class="col-sm-9">@Model.StartTime.ToString("dd.MM.yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Тривалість</dt><dd class="col-sm-9">@Model.DurationMinutes хв</dd>
+    <dt class="col-sm-3">Рівень</dt><dd class="col-sm-9">@Model.Level.GetDisplayName()</dd>
+    <dt class="col-sm-3">Вільних місць</dt><dd id="free-places" class="col-sm-9">@Model.FreePlaces з @Model.Capacity</dd>
+</dl>
+<h4>Записані клієнти</h4>
+<ul id="workout-members">
+    @foreach (var b in Model.Bookings)
+    {
+        <li>@b.Member?.FullName</li>
+    }
+</ul>
+<a asp-controller="Bookings" asp-action="Create" asp-route-workoutId="@Model.Id" class="btn btn-success">Записати клієнта</a>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редагувати</a>
+<a asp-action="Index" class="btn btn-secondary">Назад</a>

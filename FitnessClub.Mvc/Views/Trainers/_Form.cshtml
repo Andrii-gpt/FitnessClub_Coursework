@@ -1,0 +1,23 @@
+@model Trainer
+
+<div asp-validation-summary="ModelOnly" id="validation-summary" class="text-danger"></div>
+<div class="mb-3">
+    <label asp-for="FullName" class="form-label"></label>
+    <input asp-for="FullName" class="form-control" />
+    <span asp-validation-for="FullName" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Specialization" class="form-label"></label>
+    <input asp-for="Specialization" class="form-control" />
+    <span asp-validation-for="Specialization" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="ExperienceYears" class="form-label"></label>
+    <input asp-for="ExperienceYears" class="form-control" />
+    <span asp-validation-for="ExperienceYears" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Email" class="form-label"></label>
+    <input asp-for="Email" class="form-control" />
+    <span asp-validation-for="Email" class="text-danger"></span>
+</div>

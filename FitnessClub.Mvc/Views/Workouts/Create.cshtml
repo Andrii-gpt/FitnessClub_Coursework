@@ -1,0 +1,17 @@
+@model Workout
+@{
+    ViewData["Title"] = "Нове тренування";
+}
+
+<h1>Нове тренування</h1>
+<p class="text-muted">Тренування проходять з 07:00 до 22:00, тривалість від 30 до 180 хвилин, місткість від 1 до 30 осіб.</p>
+<form asp-action="Create" method="post" class="col-md-6">
+
+    <partial name="_Form" model="Model" />
+    <button id="submit" type="submit" class="btn btn-primary">Зберегти</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

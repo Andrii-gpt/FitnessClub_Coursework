@@ -1,0 +1,32 @@
+@model IEnumerable<Workout>
+@{
+    ViewData["Title"] = "Тренування";
+}
+
+<h1>Розклад тренувань</h1>
+<p><a id="create-link" class="btn btn-primary" asp-action="Create">Додати тренування</a></p>
+<table id="workouts-table" class="table table-striped">
+    <thead>
+        <tr><th>Назва</th><th>Тренер</th><th>Початок</th><th>Тривалість</th><th>Рівень</th><th>Місткість</th><th>Вільно</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var w in Model)
+        {
+            <tr data-id="@w.Id">
+                <td class="title">@w.Title</td>
+                <td>@w.Trainer?.FullName</td>
+                <td>@w.StartTime.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@w.DurationMinutes хв</td>
+                <td>@w.Level.GetDisplayName()</td>
+                <td class="capacity">@w.Capacity</td>
+                <td class="free">@w.FreePlaces</td>
+                <td>
+                    <a class="book-link" asp-controller="Bookings" asp-action="Create" asp-route-workoutId="@w.Id">Записати</a> |
+                    <a class="details-link" asp-action="Details" asp-route-id="@w.Id">Деталі</a> |
+                    <a class="edit-link" asp-action="Edit" asp-route-id="@w.Id">Редагувати</a> |
+                    <a class="delete-link" asp-action="Delete" asp-route-id="@w.Id">Видалити</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

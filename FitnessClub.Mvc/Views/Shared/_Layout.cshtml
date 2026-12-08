@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | Фітнес-клуб</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark mb-4">
+            <div class="container">
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">Фітнес-клуб</a>
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a id="nav-trainers" class="nav-link" asp-controller="Trainers" asp-action="Index">Тренери</a></li>
+                    <li class="nav-item"><a id="nav-workouts" class="nav-link" asp-controller="Workouts" asp-action="Index">Тренування</a></li>
+                    <li class="nav-item"><a id="nav-members" class="nav-link" asp-controller="Members" asp-action="Index">Клієнти</a></li>
+                    <li class="nav-item"><a id="nav-bookings" class="nav-link" asp-controller="Bookings" asp-action="Index">Записи</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @if (TempData["Success"] is string success)
+            {
+                <div id="alert-success" class="alert alert-success">@success</div>
+            }
+            @if (TempData["Error"] is string error)
+            {
+                <div id="alert-error" class="alert alert-danger">@error</div>
+            }
+            @RenderBody()
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

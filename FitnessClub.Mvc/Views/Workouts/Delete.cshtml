@@ -1,0 +1,12 @@
+@model Workout
+@{
+    ViewData["Title"] = "Видалення тренування";
+}
+
+<h1>Видалити тренування?</h1>
+<p>@Model.Title, @Model.StartTime.ToString("dd.MM.yyyy HH:mm"). Записів буде скасовано: @Model.Bookings.Count.</p>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button id="confirm-delete" type="submit" class="btn btn-danger">Видалити</button>
+    <a asp-action="Index" class="btn btn-secondary">Скасувати</a>
+</form>

@@ -1,0 +1,34 @@
+@model Workout
+
+<div asp-validation-summary="ModelOnly" id="validation-summary" class="text-danger"></div>
+<div class="mb-3">
+    <label asp-for="Title" class="form-label"></label>
+    <input asp-for="Title" class="form-control" />
+    <span asp-validation-for="Title" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="TrainerId" class="form-label"></label>
+    <select asp-for="TrainerId" asp-items="ViewBag.Trainers" class="form-select">
+        <option value="0">Оберіть тренера</option>
+    </select>
+    <span asp-validation-for="TrainerId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="StartTime" class="form-label"></label>
+    <input asp-for="StartTime" asp-format="{0:yyyy-MM-ddTHH:mm}" type="datetime-local" class="form-control" />
+    <span asp-validation-for="StartTime" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="DurationMinutes" class="form-label"></label>
+    <input asp-for="DurationMinutes" class="form-control" />
+    <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Capacity" class="form-label"></label>
+    <input asp-for="Capacity" class="form-control" />
+    <span asp-validation-for="Capacity" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Level" class="form-label"></label>
+    <select asp-for="Level" asp-items="Html.GetEnumSelectList<WorkoutLevel>()" class="form-select"></select>
+</div>

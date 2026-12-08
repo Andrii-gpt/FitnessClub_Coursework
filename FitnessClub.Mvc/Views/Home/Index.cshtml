@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Головна";
+}
+
+<h1>Фітнес-клуб: запис на тренування</h1>
+<p class="lead">Облік тренерів, групових тренувань, клієнтів і записів на тренування.</p>
+<div class="list-group col-md-6">
+    <a class="list-group-item list-group-item-action" asp-controller="Trainers" asp-action="Index">Тренери</a>
+    <a class="list-group-item list-group-item-action" asp-controller="Workouts" asp-action="Index">Розклад тренувань</a>
+    <a class="list-group-item list-group-item-action" asp-controller="Members" asp-action="Index">Клієнти</a>
+    <a class="list-group-item list-group-item-action" asp-controller="Bookings" asp-action="Index">Записи на тренування</a>
+</div>

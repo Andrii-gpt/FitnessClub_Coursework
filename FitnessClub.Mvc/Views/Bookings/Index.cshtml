@@ -1,0 +1,25 @@
+@model IEnumerable<Booking>
+@{
+    ViewData["Title"] = "Записи";
+}
+
+<h1>Записи на тренування</h1>
+<p><a id="create-link" class="btn btn-primary" asp-action="Create">Записати клієнта</a></p>
+<table id="bookings-table" class="table table-striped">
+    <thead>
+        <tr><th>Клієнт</th><th>Тренування</th><th>Тренер</th><th>Початок</th><th>Дата запису</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
+        {
+            <tr data-id="@b.Id">
+                <td class="member">@b.Member?.FullName</td>
+                <td class="workout">@b.Workout?.Title</td>
+                <td>@b.Workout?.Trainer?.FullName</td>
+                <td>@b.Workout?.StartTime.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@b.BookedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                <td><a class="cancel-link" asp-action="Cancel" asp-route-id="@b.Id">Скасувати</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

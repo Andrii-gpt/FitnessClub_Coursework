@@ -1,0 +1,29 @@
+@model Booking
+@{
+    ViewData["Title"] = "Новий запис";
+}
+
+<h1>Запис на тренування</h1>
+<form asp-action="Create" method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" id="validation-summary" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="MemberId" class="form-label"></label>
+        <select asp-for="MemberId" asp-items="ViewBag.Members" class="form-select">
+            <option value="0">Оберіть клієнта</option>
+        </select>
+        <span asp-validation-for="MemberId" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="WorkoutId" class="form-label"></label>
+        <select asp-for="WorkoutId" asp-items="ViewBag.Workouts" class="form-select">
+            <option value="0">Оберіть тренування</option>
+        </select>
+        <span asp-validation-for="WorkoutId" class="text-danger"></span>
+    </div>
+    <button id="submit" type="submit" class="btn btn-primary">Записати</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

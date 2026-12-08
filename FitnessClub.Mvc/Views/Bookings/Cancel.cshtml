@@ -1,0 +1,13 @@
+@model Booking
+@{
+    ViewData["Title"] = "Скасування запису";
+}
+
+<h1>Скасувати запис?</h1>
+<p>@Model.Member?.FullName, тренування «@Model.Workout?.Title» @Model.Workout?.StartTime.ToString("dd.MM.yyyy HH:mm").</p>
+<p class="text-muted">Скасувати запис можна не пізніше ніж за 1 годину до початку.</p>
+<form asp-action="Cancel" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button id="confirm-cancel" type="submit" class="btn btn-danger">Скасувати запис</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>

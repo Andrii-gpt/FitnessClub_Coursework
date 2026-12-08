@@ -1,0 +1,19 @@
+@model Member
+@{
+    ViewData["Title"] = Model.FullName;
+}
+
+<h1>@Model.FullName</h1>
+<dl class="row">
+    <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">Телефон</dt><dd class="col-sm-9">@Model.Phone</dd>
+</dl>
+<h4>Записи на тренування</h4>
+<ul id="member-bookings">
+    @foreach (var b in Model.Bookings.Where(b => b.Workout != null).OrderBy(b => b.Workout!.StartTime))
+    {
+        <li>@b.Workout!.Title, @b.Workout.StartTime.ToString("dd.MM.yyyy HH:mm")</li>
+    }
+</ul>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редагувати</a>
+<a asp-action="Index" class="btn btn-secondary">Назад</a>

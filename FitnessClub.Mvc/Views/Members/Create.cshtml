@@ -1,0 +1,16 @@
+@model Member
+@{
+    ViewData["Title"] = "Новий клієнт";
+}
+
+<h1>Новий клієнт</h1>
+<form asp-action="Create" method="post" class="col-md-6">
+
+    <partial name="_Form" model="Model" />
+    <button id="submit" type="submit" class="btn btn-primary">Зберегти</button>
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,20 @@
+@model Trainer
+@{
+    ViewData["Title"] = Model.FullName;
+}
+
+<h1>@Model.FullName</h1>
+<dl class="row">
+    <dt class="col-sm-3">Спеціалізація</dt><dd class="col-sm-9">@Model.Specialization</dd>
+    <dt class="col-sm-3">Стаж</dt><dd class="col-sm-9">@Model.ExperienceYears р.</dd>
+    <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.Email</dd>
+</dl>
+<h4>Тренування</h4>
+<ul id="trainer-workouts">
+    @foreach (var w in Model.Workouts.OrderBy(w => w.StartTime))
+    {
+        <li>@w.Title, @w.StartTime.ToString("dd.MM.yyyy HH:mm"), @w.DurationMinutes хв</li>
+    }
+</ul>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Редагувати</a>
+<a asp-action="Index" class="btn btn-secondary">Назад</a>
